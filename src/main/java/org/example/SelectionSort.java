@@ -4,14 +4,10 @@ import java.util.ArrayList;
 
 public class SelectionSort implements SortServiceLib {
     private int changeCnt = 0;
-    private final String type = "SelectionSort";
-
-    @Override
-    public String toString() {
-        return type;
-    }
+    private final SortType type = SortType.SELECTION_SORT;
 
     // selection sort 오름차순 예시코드
+    @Override
     public void sort(ArrayList<Integer> arr) {
         changeCnt = 0;
         for (int i = 0; i < arr.size(); i++) {
@@ -26,9 +22,14 @@ public class SelectionSort implements SortServiceLib {
         }
     }
 
+    @Override
     public int getChangeCnt() {
         return changeCnt;
     }
 
+    @Override
+    public SortType getSortType() {
+        return type;
+    }
 
 }

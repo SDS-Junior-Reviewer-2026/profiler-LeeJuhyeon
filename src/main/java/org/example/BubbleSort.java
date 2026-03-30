@@ -4,14 +4,10 @@ import java.util.ArrayList;
 
 public class BubbleSort implements SortServiceLib {
     private int changeCnt = 0;
-    private final String type = "BubbleSort";
-
-    @Override
-    public String toString() {
-        return type;
-    }
+    private final SortType type = SortType.BUBBLE_SORT;
 
     // bubble sort 오름차순
+    @Override
     public void sort(ArrayList<Integer> arr) {
         changeCnt = 0;
         for (int i = 0; i < arr.size() - 1; i++) {
@@ -26,8 +22,14 @@ public class BubbleSort implements SortServiceLib {
         }
     }
 
+    @Override
     public int getChangeCnt() {
         return changeCnt;
+    }
+
+    @Override
+    public SortType getSortType() {
+        return type;
     }
 
 
